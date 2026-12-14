@@ -1,32 +1,30 @@
-import java.awt.Color;
-import java.awt.Graphics;
-
+import java.awt.*;
 public class Points {
-    private final boolean[][] point;
-    public Points(int rows, int columns) {
-        point = new boolean[rows][columns];
-        for (int row = 0; row < rows; row++) {
-            for (int col = 0; col < columns; col++) {
-                point[row][col] = true;
+    private boolean[][] points;
+    public Points(int r, int c) {
+        points = new boolean[r][c];
+        for (int i = 0; i<r; i++) {
+            for (int j = 0;j<c; j++) {
+                points[i][j] = true;
             }
         }
     }
-    public void draw(Graphics window, int cellWidth, int cellHeight, int wallSize) {
-        window.setColor(Color.YELLOW);
-        int dotSize = Math.max(3, Math.min(cellWidth, cellHeight) / 5);
-        for (int row = 0; row < point.length; row++) {
-            for (int col = 0; col < point[row].length; col++) {
-                if (point[row][col]) {
-                    int x = col * cellWidth + (cellWidth - dotSize) / 2;
-                    int y = row * cellHeight + (cellHeight - dotSize) / 2;
-                    window.fillOval(x, y, dotSize, dotSize);
+    public void draw(Graphics g, int w, int h, int wall) {
+        g.setColor(Color.YELLOW);
+        int size = Math.max(3, Math.min(w,h) / 5);
+        for (int i = 0; i <points.length; i++) {
+            for (int j = 0; j <points[i].length; j++) {
+                if (points[i][j]) {
+                    int x = j*w+(w-size)/2;
+                    int y = i*h+(h-size)/2;
+                    g.fillOval(x,y,size,size);
                 }
             }
         }
     }
-    public boolean eatPoint(int row, int col) {
-        if (row >= 0 && row < point.length && col >= 0 && col < point[row].length && point[row][col]) {
-            point[row][col] = false;
+    public boolean eatPoint(int r, int c) {
+        if (r >= 0 && r < points.length && c >= 0 && c < points[r].length && points[r][c]) {
+            points[r][c] = false;
             return true;
         }
         return false;
