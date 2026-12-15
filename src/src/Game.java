@@ -11,7 +11,7 @@ public class Game extends Maze implements ActionListener {
     int pts = 0;
     int lv = 3, ps = 90;
     int cnt;
-    String msg = "READY!";
+    String msg = "GET ALL THE COINS!!";
     public Game(){
         n = getRows();
         m = getCols();
@@ -21,6 +21,7 @@ public class Game extends Maze implements ActionListener {
         pw = new boolean[n][m];
         pw[0][0] = pw[0][m - 1] = pw[n - 1][0] = pw[n - 1][m - 1] = true;
         cnt = n * m / 2;
+        //rem some dots befor start
         for(int i = 0; i < n; i++)
             for(int j = 0; j < m; j++)
                 if((i + j) % 2 == 1)
@@ -35,11 +36,11 @@ public class Game extends Maze implements ActionListener {
                 }
             });
         }
-        new javax.swing.Timer(16,this).start();
+        new javax.swing.Timer(15,this).start();
     }
     public void actionPerformed(ActionEvent e){
         ((JFrame) SwingUtilities.getWindowAncestor(this)).setTitle("Score " + pts + " Lives " + lv);
-        if(ps > 0){
+        if(ps>0){
             if(--ps == 0)
                 msg = null;
             repaint();
@@ -56,20 +57,20 @@ public class Game extends Maze implements ActionListener {
         if(pw[r][c]){
             pts += 40;
             for(Ghost g : gs)
-                g.ft = 360;
+                g.ft = 600;
         }
         if(cnt == 0){
             msg = "YOU WIN!";
             repaint();
             return;
         }
-        for(Ghost g : gs)
+        for(Ghost g:gs)
             g.move();
         hit();
         repaint();
     }
     void hit(){
-        for(Ghost g : gs){
+        for(Ghost g:gs){
             if(g.r != pm.r || g.c != pm.c)
                 continue;
             if(g.ft > 0){
@@ -83,7 +84,7 @@ public class Game extends Maze implements ActionListener {
                 msg = "READY!";
                 ps = 90;
                 pm.reset();
-                for(Ghost x : gs)
+                for(Ghost x:gs)
                     x.reset();
             }
             return;
@@ -92,7 +93,9 @@ public class Game extends Maze implements ActionListener {
     @Override
     public void paint(Graphics g){
         super.paint(g);
-        int w = getWidth() / m, h = getHeight() / n, k = Math.min(w,h) / 2;
+        int w = getWidth() / m;
+        int h = getHeight() / n;
+        int k = Math.min(w,h)/2;
         g.setColor(Color.YELLOW);
         for(int i = 0; i < n; i++)
             for(int j = 0; j < m; j++)
@@ -104,7 +107,8 @@ public class Game extends Maze implements ActionListener {
         if(msg != null){
             g.setFont(new Font("Monospaced",Font.BOLD,h));
             g.setColor(Color.YELLOW);
-            g.drawString(msg,(getWidth() - g.getFontMetrics().stringWidth(msg)) / 2,getHeight() / 2);
+            g.drawString(msg,(getWidth() - g.getFontMetrics().stringWidth(msg)) / 2,
+                    getHeight() / 2);
         }
     }
 }

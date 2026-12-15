@@ -14,7 +14,7 @@ public class Ghost {
     int d = -1;
     int ft = 0;
     double sp, f = 0;
-    Ghost(Maze mz, int id, int sr, int sc, double sp){
+    Ghost(Maze mz,int id,int sr,int sc,double sp){
         this.mz = mz;
         this.id = id;
         this.sr = sr;
@@ -36,13 +36,13 @@ public class Ghost {
         f--;
         ArrayList<Integer> a = new ArrayList<Integer>();
         for(int k = 0; k < 4; k++)
-            if(mz.canMove(r,c,k) && (d == -1 || k != d + 2 % 4))
+            if(mz.canMove(r,c,k) && (d == -1 || k != d+2 % 4))
                 a.add(k);
         if(a.isEmpty())
-            a.add((d + 2) % 4);
+            a.add((d+2) % 4);
         d = a.get(rnd.nextInt(a.size()));
-        r += dr[d];
-        c += dc[d];
+        r+=dr[d];
+        c+=dc[d];
     }
     void draw(Graphics g, int w, int h){
         if(img == null)
