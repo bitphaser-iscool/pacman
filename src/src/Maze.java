@@ -31,18 +31,15 @@ public class Maze extends JPanel {
         for(int d : dirs){
             int nr = r;
             int nc = c;
-            if(d == 0){
+            if(d == 0)
                 nr--;
-            }
-            if(d == 1){
+            if(d == 1)
                 nc++;
-            }
-            if(d == 2){
+            if(d == 2)
                 nr++;
-            }
-            if(d == 3){
+
+            if(d == 3)
                 nc--;
-            }
             if(nr >= 0 && nr < rows && nc >= 0 && nc < cols && !maze[nr][nc].visited){
                 open(r,c,nr,nc);
                 visit(nr,nc);
@@ -67,6 +64,29 @@ public class Maze extends JPanel {
             maze[nr][nc].left = false;
         }
     }
+    public boolean canMove(int r, int c, int d){
+        if(r < 0 || r >= rows || c < 0 || c >= cols)
+            return false;
+        Cell a = maze[r][c];
+        if(d == 0)
+            return !a.top;
+        if(d == 1)
+            return !a.right;
+        if(d == 2)
+            return !a.bottom;
+        if(d == 3)
+            return !a.left;
+        return false;
+    }
+    public int getRows(){
+        return rows;
+    }
+    public int getCols(){
+        return cols;
+    }
+    public Points getPoints(){
+        return p;
+    }
     @Override
     public void paint(Graphics g){
         super.paint(g);
@@ -79,18 +99,14 @@ public class Maze extends JPanel {
                 int x = c * w;
                 int y = r * h;
                 Cell a = maze[r][c];
-                if(a.top){
+                if(a.top)
                     g.fillRect(x,y,w+wall,wall);
-                }
-                if(a.left){
+                if(a.left)
                     g.fillRect(x,y,wall,h+wall);
-                }
-                if(a.right){
+                if(a.right)
                     g.fillRect(x+w-wall,y,wall,h+wall);
-                }
-                if(a.bottom){
+                if(a.bottom)
                     g.fillRect(x,y+h-wall,w+wall,wall);
-                }
             }
         }
         p.draw(g,w,h,wall);

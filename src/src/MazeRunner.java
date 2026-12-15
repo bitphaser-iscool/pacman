@@ -7,7 +7,7 @@ public class MazeRunner extends JFrame {
     public MazeRunner() {
         super("Random Maze");
         setSize(WIDTH, HEIGHT);
-        getContentPane().add(new Maze());
+        getContentPane().add(new Game());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
