@@ -6,7 +6,13 @@ public class Ghost {
     static Image img;
     static Random rnd = new Random();
     Maze mz;
-    int id, sr, sc, r, c, d = -1, ft = 0;
+    int id;
+    int sr;
+    int sc;
+    int r;
+    int c;
+    int d = -1;
+    int ft = 0;
     double sp, f = 0;
     Ghost(Maze mz, int id, int sr, int sc, double sp){
         this.mz = mz;
@@ -44,7 +50,12 @@ public class Ghost {
                 img = ImageIO.read(Ghost.class.getResource("ghosts.png"));
             }
             catch(Exception e){}
-        int s = Math.min(w,h) * 4 / 5, x = c * w + (w - s) / 2, y = r * h + (h - s) / 2, sx = ft > 0 ? 384 : 0, sy = id * 64;
+        int s = Math.min(w,h) * 4 / 5;
+        int x = c * w + (w - s) / 2;
+        int y = r * h + (h - s) / 2;
+        int sx = ft > 0 ? 384 : 0;
+        int sy = id * 64;
+        g.drawImage(img, x, y, x + s, y + s, sx, sy, sx + 64, sy + 64, null);
         g.drawImage(img,x,y,x + s,y + s,sx,sy,sx + 64,sy + 64,null);
     }
 }

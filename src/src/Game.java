@@ -6,7 +6,11 @@ public class Game extends Maze implements ActionListener {
     PacMan pm;
     ArrayList<Ghost> gs = new ArrayList<Ghost>();
     boolean[][] pw;
-    int n, m, pts = 0, lv = 3, cnt, ps = 90;
+    int n;
+    int m;
+    int pts = 0;
+    int lv = 3, ps = 90;
+    int cnt;
     String msg = "READY!";
     public Game(){
         n = getRows();
